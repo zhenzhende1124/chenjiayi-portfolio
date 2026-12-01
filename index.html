@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈佳怡｜内容策划作品集</title>
+<style>
+  :root{--ink:#17191c;--sub:#5d6670;--line:#e4e8ec;--acc:#1a4d75;--bg:#f6f8fa;--card:#fff;--warm:#fbf7ef;--wl:#b08d4f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","微软雅黑",-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased}
+  a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+  .hbar{max-width:1120px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:17px}.brand span{color:var(--sub);font-weight:400;font-size:14px;margin-left:10px}
+  .nav{display:flex;gap:18px;font-size:13px;color:var(--sub);flex-wrap:wrap}.nav a{color:var(--sub)}.nav a:hover{color:var(--acc)}
+  .wrap{max-width:1120px;margin:auto;padding:0 24px}
+
+  /* 数字看板 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 4px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 14px;text-align:center}
+  .stat .n{font-size:26px;font-weight:800;color:var(--acc);line-height:1.2}
+  .stat .l{font-size:12px;color:var(--sub);margin-top:5px}
+
+  /* 核心脚本钩子 */
+  .hook{background:#fff8e8;border-left:4px solid #c8912f;padding:12px 16px;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.85;margin-bottom:18px}
+  .hook .t{font-size:12px;color:#96701f;font-weight:700;letter-spacing:1px;display:block;margin-bottom:5px}
+
+  /* 自我介绍区 */
+  .intro{padding:44px 0 34px;border-bottom:1px solid var(--line)}
+  .intro h1{font-size:38px;letter-spacing:1px;margin-bottom:8px}
+  .intro .line{font-size:16px;color:var(--sub);line-height:1.9}
+  .intro .line b{color:var(--ink)}
+  .intro .contact{margin-top:16px;font-size:14px;color:var(--sub);display:flex;gap:26px;flex-wrap:wrap}
+  .intro .contact b{color:var(--ink)}
+
+  /* 案例 */
+  section{padding:46px 0 10px;border-bottom:1px solid var(--line)}
+  .co{font-size:19px;font-weight:700;color:var(--acc);letter-spacing:.3px}
+  .proj{font-size:27px;font-weight:700;line-height:1.4;margin:6px 0 14px}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .fact{background:#eef3f7;border-radius:6px;padding:8px 14px;font-size:13.5px;max-width:100%}
+  .fact b{color:var(--acc);font-weight:700;margin-right:6px}
+  .fact.role{background:var(--acc);color:#fff}.fact.role b{color:#fff;opacity:.75}
+
+  /* 媒体统一卡片 */
+  .media{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+  .mc{width:290px;flex:0 0 290px}
+  .media.one .mc{width:330px;flex-basis:330px}
+  .mc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .mc .frame{width:100%;aspect-ratio:9/16;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .mc .frame video{width:100%;height:100%;object-fit:contain;display:block}
+  .mc .frame img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+  .mc .cap{padding:9px 13px;font-size:12.5px;color:var(--sub);line-height:1.6;border-top:1px solid var(--line)}
+  .mc .cap a{font-weight:600}
+  .hint{font-size:13px;color:var(--sub);background:#eff3f6;border-radius:6px;padding:9px 13px;margin-bottom:18px}
+
+  /* 三段式条目 */
+  .blk{margin-bottom:16px}
+  .blk h3{font-size:17px;font-weight:700;color:var(--acc);margin-bottom:7px;padding-left:11px;border-left:4px solid var(--acc)}
+  .blk ol{margin-left:22px}.blk ol li{margin-bottom:5px}
+  .blk p{margin-bottom:5px}
+  .kw{font-weight:700}
+  .qw{color:var(--acc)}
+  .data{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .data span{background:#eaf1f7;border:1px solid #cbdcea;border-radius:5px;padding:5px 11px;font-size:13px}
+  .data span b{color:var(--acc);font-size:15px}
+  .rule{background:#f0f5f9;border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14px}
+  .rule b{color:var(--acc)}
+  .bound{background:var(--warm);border-left:4px solid var(--wl);padding:9px 13px;border-radius:0 6px 6px 0;font-size:12.5px;color:#6a5738;margin-top:8px}
+
+  /* 文案引用 */
+  .script{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:14px;line-height:1.9;margin:10px 0}
+  .script .who{font-weight:700;color:var(--acc)}
+  .script .stage{font-size:12.5px;color:var(--sub);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+
+  footer{padding:28px 0 44px;font-size:13px;color:var(--sub);text-align:center}
+
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+  .lb.on{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.intro h1{font-size:29px}.proj{font-size:22px}.nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.hbar{padding:10px 16px}}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <div class="brand">陈佳怡<span>内容策划作品集</span></div>
+  <nav class="nav"><a href="#ctrip">携程</a><a href="#gaotu">高途</a><a href="#pupu">朴朴</a><a href="#ads">信息流</a><a href="#ai">AI</a></nav>
+</div></header>
+
+<div class="wrap">
+
+<div class="intro">
+  <h1>陈佳怡</h1>
+  <div class="line">
+    2027 届 · 汉口学院 播音主持 · 全日制本科<br>
+    <b>定位</b>　内容策划｜选题判断 · 脚本创作 · 爆款拆解 · 数据复盘<br>
+    <b>经历</b>　携程 0-1 矩阵账号 · 高途内容获客 · 朴朴短视频 · 迅雷主播生态 · 信息流广告素材（兼职）
+  </div>
+  <div class="contact"><span><b>电话</b> 17771179873</span><span><b>邮箱</b> 2112235775@qq.com</span></div>
+  <div class="stats">
+    <div class="stat"><div class="n">5万</div><div class="l">单条最高转发 · 高途</div></div>
+    <div class="stat"><div class="n">1.2万</div><div class="l">单条最高点赞 · 高途</div></div>
+    <div class="stat"><div class="n">3953</div><div class="l">携程单条点赞</div></div>
+    <div class="stat"><div class="n">+30%</div><div class="l">朴朴平均播放提升</div></div>
+  </div>
+</div>
+
+<!-- 携程 -->
+<section id="ctrip">
+  <div class="co">携程集团 · 微创软件（武汉）｜2025.06 – 2025.09</div>
+  <div class="proj">抖音矩阵 0-1：两个账号从起号到跑通</div>
+  <div class="facts">
+    <div class="fact role"><b>我的职责</b>全流程：账号搭建、选题、脚本、拍摄、发布、复盘</div>
+    <div class="fact"><b>人群</b>差旅打工人 / 独自出行女生；第一次带宠物跨城的养宠年轻人</div>
+    <div class="fact"><b>痛点</b>住酒店的信息不对称焦虑；带宠物出行不知怎么办</div>
+  </div>
+  <div class="hint">以下两个账号均由我从 0 到 1 搭建，均已跑通。点击链接看完整账号。</div>
+  <div class="hook"><span class="t">核心脚本 · 反派自白</span>"如果我说我是安装摄像头的坏蛋，我不会告诉你现在的技术早就升级了"——把"教你防"翻转成"我本来不想让你知道"，观众进入偷听心态。</div>
+
+  <div class="media">
+    <div class="mc">
+      <div class="frame"><video controls preload="metadata" poster="assets/poster01.jpg" src="assets/video01.mp4"></video></div>
+      <div class="cap">账号① @穷游喵的冒险日记《酒店的这些潜规则，打工人必须知道》｜<a href="https://v.douyin.com/h6tH8LMhsww/" target="_blank">看账号 ↗</a></div>
+    </div>
+    <div class="mc">
+      <div class="frame"><video controls preload="metadata" poster="assets/poster02.jpg" src="assets/video02.mp4"></video></div>
+      <div class="cap">账号② @小真的冒险日记《坐高铁宠物怎么办？铲屎官必看！》｜<a href="https://v.douyin.com/AZE98yXCTLY/" target="_blank">看账号 ↗</a></div>
+    </div>
+  </div>
+
+  <div class="blk"><h3>1. 选题判断</h3>
+    <ol>
+      <li>酒店：差旅人群，痛点两层——明面偷拍焦虑，底层住宿预算。不追偷拍热点，改成"检测方法 + 选店标准"的常年工具型选题。</li>
+      <li>宠物：养宠人群，"高铁宠物托运"是高意图搜索词。17 秒单人出镜、零场景成本，适合批量铺。</li>
+      <li>原则：信息差选题优于热点选题，要可搜索、可复用、可接转化。</li>
+    </ol>
+  </div>
+  <div class="blk"><h3>2. 脚本与结构</h3>
+    <ol>
+      <li>酒店钩子：0.7s 摄像头特写 + 大字"摄像头"，首句<span class="qw">"如果我说我是安装摄像头的坏蛋，我不会告诉你现在的技术早就升级了"</span>——反派自白，把"教你防"变成"我本来不想让你知道"。</li>
+      <li>酒店结构：否定常识（查非一次性小物件）→ 给判断标准（看共享设备）→ 转商业（选店标准 + 价格锚定）。结尾"千万不要转发给你的朋友，不然我就不能得逞了"角色不打破。</li>
+      <li>宠物钩子：闸机人流 + "原来坐高铁"，1.7s 切乘务员背影 + "还能提供一种特殊服务"，留白制造歧义。</li>
+      <li>宠物结构：场景钩 → 信息差（"你不问他们一般不主动告诉你"）→ 具体问题 → 给路径（12306 → 宠物托运 → 20 秒搞定）。</li>
+    </ol>
+  </div>
+  <div class="blk"><h3>3. 落地</h3>
+    <ol><li>起号期按干货与引流内容配比发布规避限流；A/B 测试对比人设呈现、视频时长，保留更优版本。</li><li>酒店 → 火车票 → 机票跨品类轮换，同人设不连发同品类。</li></ol>
+  </div>
+  <div class="blk"><h3>4. 数据</h3>
+    <div class="data"><span>酒店条 <b>2185</b> 赞 · <b>412</b> 转发</span><span>宠物条 <b>3953</b> 赞 · <b>1819</b> 转发</span></div>
+    <p style="font-size:12.5px;color:var(--sub)">视频页可见互动数，点上方链接可核验。</p>
+  </div>
+  <div class="blk"><h3>5. 归因</h3>
+    <div class="rule"><b>我归因出的规律：</b>①信息差选题吃长期搜索流量，热点只吃一天；②反派自白比正向教学更能压住划走，观众是在"偷听内幕"；③量化门槛（"20 秒搞定"）推动行动；④矩阵里同人设要跨品类轮换。</div>
+  </div>
+</section>
+
+<!-- 高途 -->
+<section id="gaotu">
+  <div class="co">高途教育 · 北京高途信息技术有限公司｜2026.06 – 2026.07</div>
+  <div class="proj">家庭教育字卡视频：《孩子顶嘴时，父母高情商接话》</div>
+  <div class="facts">
+    <div class="fact role"><b>我的职责</b>选题、剪辑、运营</div>
+    <div class="fact"><b>人群</b>10–18 岁孩子的家长，尤其每天在"顶嘴"上败下阵来的妈妈</div>
+    <div class="fact"><b>痛点</b>临场不会接话，说完就后悔；底层是怕把孩子越推越远的失控感</div>
+  </div>
+
+  <div class="media one">
+    <div class="mc">
+      <div class="frame"><video controls preload="metadata" poster="assets/poster03.jpg" src="assets/video03.mp4"></video></div>
+      <div class="cap">视频号字卡短视频，点击播放</div>
+    </div>
+  </div>
+
+  <div class="hook"><span class="t">核心脚本 · 对号入座</span>第一屏"孩子顶嘴时 高情商接话"，第二行甩出"你再说一句试试"——家长昨天刚说过的话，看到就对号入座。</div>
+  <div class="blk"><h3>1. 选题判断</h3>
+    <ol><li>家庭教育场景天天发生、全年都在，不依赖热点。</li><li>25 条痛点词（叛逆、顶嘴、不沟通）本身就是课程卖点词——选题即产品入口。</li><li>卖的不是知识，是"下次我该说什么"的确定感。</li></ol>
+  </div>
+  <div class="blk"><h3>2. 脚本与结构</h3>
+    <ol>
+      <li>钩子：第一屏"孩子顶嘴时 高情商接话"，第二行甩出"你再说一句试试"——家长昨天刚说过的话，看到就对号入座。</li>
+      <li>结构：25 条同构三段式（序号 + 家长原话 + "换成："），每 6 秒一条。没有论证和案例，靠密度留人，任意一条被截屏都能独立传播。</li>
+      <li>话术公式：接情绪 → 立边界 → 给替代动作 → 把主权还给孩子。第 9 条"顶嘴说明你在练习独立思考"是情绪转折点。</li>
+      <li>转化：末页课程海报四个卖点词对应前文痛点，"留 888"私信暗号 + 直播预约悬浮条，双入口承接。</li>
+    </ol>
+  </div>
+  <div class="blk"><h3>3. 数据</h3>
+    <div class="data"><span><b>1.2万</b> 赞</span><span><b>5万</b> 转发</span><span><b>7017</b> 收藏</span><span><b>134</b> 评论</span></div>
+    <p style="font-size:12.5px;color:var(--sub)">视频页可见互动数，可在上方视频底部核验。</p>
+  </div>
+  <div class="blk"><h3>4. 归因</h3>
+    <div class="rule"><b>我归因出的规律：</b>①转发是点赞 4 倍、评论几乎为零，是工具型内容——不点赞（不想承认自己这么说），但转发（拿去用 / 转给另一半）；②清单结构让每条都能独立传播；③痛点词等于卖点词，选题就是产品入口。</div>
+    <div class="bound"><b>职责边界</b>　话术素材来源于公开内容，我负责选题、剪辑、运营与转化入口设计，非话术原创。</div>
+  </div>
+</section>
+
+<!-- 朴朴 -->
+<section id="pupu">
+  <div class="co">朴朴超市（武汉）｜2025.12 – 2026.02</div>
+  <div class="proj">招聘账号短视频：爆款模板复用 + AI 提效</div>
+  <div class="facts">
+    <div class="fact role"><b>我的职责</b>选题、剪辑、运营</div>
+    <div class="fact"><b>人群</b>武汉本地蓝领求职者</div>
+    <div class="fact"><b>痛点</b>招聘信息枯燥、划走率高；账号需要先被看见</div>
+  </div>
+
+  <div class="media">
+    <div class="mc"><div class="frame"><video controls preload="metadata" poster="assets/poster04.jpg" src="assets/video04.mp4"></video></div><div class="cap">"请接招"变装转场视频 · 点击播放</div></div>
+    <div class="mc"><div class="frame"><img src="assets/poster05.jpg" alt="朴朴视频截图"></div><div class="cap">同一条视频截图 · 507 赞 / 24 收藏 / 22 转发</div></div>
+  </div>
+
+  <div class="hook"><span class="t">核心脚本 · 借势变装</span>复用"请接招"转场结构：武功变装 → 品牌 logo 自然露出，用《Burn Me Down》歌词弱化广告感。</div>
+  <div class="blk"><h3>1. 选题判断</h3>
+    <ol><li>账号是品牌类招聘账号，目标"曝光 + 简历投递"，不是内容获客型。</li><li>阶段判断：先要被看见，再谈信任。因此选借势爆款 + 高频更新，而非原创深度 IP。</li></ol>
+  </div>
+  <div class="blk"><h3>2. 脚本与结构</h3>
+    <ol><li>复用 @雷特电机"请接招 · 转场天花板"结构：武功变装 → 品牌 logo 自然露出。</li><li>BGM 与文案用《Burn Me Down》歌词 + "会武功这件事藏不住了"话题，弱化广告感。</li></ol>
+  </div>
+  <div class="blk"><h3>3. 落地</h3>
+    <ol><li>用小云雀 AI（即梦 AI）Seedance 2.0 模板，上传人物 + logo 生成转场，1-2 天出一条。</li><li>视频挂载招聘组件 + 主页联系方式承接投递；流量下滑期用小额测试投放验证缺口。</li></ol>
+  </div>
+  <div class="blk"><h3>4. 数据</h3><div class="data"><span>平均播放量 <b>+30%</b></span><span>粉丝月增 <b>1000+</b>（单账号）</span></div></div>
+  <div class="blk"><h3>5. 归因</h3>
+    <div class="rule"><b>我归因出的规律：</b>①爆款模板自带流量标签，降低进推荐池门槛；②变装弱化广告感，logo 在转场中自然露出；③招聘账号这个阶段"借势 + 高频"比"原创 + 深度"有效，但曝光不等于投递，仍需组件承接。</div>
+    <div class="bound"><b>职责边界</b>　模板与 AI 工具为现成能力，我负责账号定位判断、模板选型、剪辑落地与更新节奏。</div>
+  </div>
+</section>
+
+<!-- 信息流 -->
+<section id="ads">
+  <div class="co">信息流广告素材（兼职）｜红果短剧 / 番茄小说 / 抖音精选 / 汽水音乐｜2024.01 – 至今</div>
+  <div class="proj">出镜 + 文案：从素材一线验证什么能跑量</div>
+  <div class="facts">
+    <div class="fact role"><b>我的职责</b>出镜 + 文案撰写（参与脚本讨论）</div>
+    <div class="fact"><b>人群</b>信息流刷到的泛用户，短剧 / 小说 / 音乐等品类</div>
+    <div class="fact"><b>痛点</b>一集一解锁的等待；想免费看全集 / 听歌 / 看内容</div>
+  </div>
+
+  <div class="media">
+    <div class="mc"><div class="frame"><video controls preload="metadata" poster="assets/poster06.jpg" src="assets/video05.mp4"></video></div><div class="cap">信息流素材样本 01</div></div>
+    <div class="mc"><div class="frame"><video controls preload="metadata" poster="assets/poster07.jpg" src="assets/video06.mp4"></video></div><div class="cap">信息流素材样本 02</div></div>
+  </div>
+
+  <div class="hook"><span class="t">核心脚本 · 痛点前置</span>"为什么你都看完 10 部了？我还在这一集一个 15 秒的解锁啊？"——先说用户的痛，不先说品牌名。</div>
+  <div class="blk"><h3>1. 我写的文案（红果短剧，选一条）</h3>
+    <div class="script">
+      <div><span class="who">A：</span>为什么你都看完 10 部了？我还在这一集一个 15 秒的解锁啊？</div>
+      <div><span class="who">B：</span>这全都怪你自己傻呀！明明人家红果短剧早就可以免费看全集了，你还在傻乎乎的一集集解锁。</div>
+      <div><span class="who">A：</span>那会不会有什么隐形消费啊？</div>
+      <div><span class="who">B：</span>你就放心吧，人家海量的短剧资源呢，都能够让你从头到尾看到大结局的，不管是什么仙侠虐恋，还是什么家庭伦理的，这里面每一部呢，都可以让你看到瘾。全程不用你花一分钱，更没有什么付费解锁的这些套路，轻轻松松的让你看完一整部剧。而且啊，这画质特别清楚，没有什么模糊呀、卡顿呀、打断的，看起来真的很舒服。</div>
+      <div><span class="who">A：</span>哎呀，我早就该问你了。</div>
+      <div class="stage">拍摄形式：一人分饰两角，AB 两套服装，室内，竖版，一镜到底。</div>
+    </div>
+  </div>
+
+  <div class="blk"><h3>2. 这条文案为什么能跑量</h3>
+    <ol>
+      <li>开头用具体痛点"一集一个 15 秒解锁"，不是品牌名。信息流里先说用户的痛，才拦得住划走。</li>
+      <li>两人对话一问一答，把"广告"变成"朋友告知"。A 每问一个疑虑，B 答一个卖点，疑虑依次是：付费解锁 → 隐形消费 → 画质卡顿。</li>
+      <li>结尾"我早就该问你了"完成认同，不用硬 CTA。整条一镜到底，制作成本低，可批量产出。</li>
+    </ol>
+  </div>
+  <div class="blk"><h3>3. 出镜端验证到的规律</h3>
+    <ol><li>0-2 秒字幕钩子决定划走还是停留，钩子必须是具体冲突或具体利益。</li><li>情景冲突比硬推产品更能压住划走；"如果你和我一样"的场景共鸣能把观众带进转化路径。</li><li>一人分饰两角的对话式比单人口播信息密度更高。</li></ol>
+    <div class="bound"><b>职责边界</b>　部分素材脚本由品牌方提供，我负责出镜与文案撰写；从出镜端反向校验钩子与话术效果。</div>
+  </div>
+  <div class="blk"><h3>4. 数据</h3><p>累计拍摄多支信息流广告素材，多支被品牌选为高转化素材持续投放。</p></div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <div class="co">工具</div>
+  <div class="proj">AI 辅助内容生产</div>
+  <div class="blk"><h3>1. AI 视频生成</h3><p>字节小云雀 AI（即梦 AI）Seedance 2.0 模板：上传人物素材 + 品牌 logo 生成转场视频，单条制作周期压缩到 1-2 天（见朴朴案例）。</p></div>
+  <div class="blk"><h3>2. 大模型辅助文案</h3><p>用大模型做文案发散、把脚本梳理成结构化表格，用于选题迭代与 A/B 变量记录。</p></div>
+  <div class="bound"><b>边界</b>　AI 用于提效与结构生成，选题判断与内容决策由我完成。</div>
+</section>
+
+<footer>陈佳怡 · 内容策划作品集</footer>
+</div>
+
+<div class="lb" id="lb"><img id="lbi" src="" alt=""></div>
+<script>
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.querySelectorAll('.mc .frame img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+</script>
+</body>
+</html>
